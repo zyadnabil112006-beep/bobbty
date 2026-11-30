@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#4d0018,#a50032,#5d001d);color:white;min-height:100vh;overflow-x:hidden}
+body:before{content:"❤ 💕 ❤ 💗 💖";position:fixed;inset:0;opacity:.12;font-size:55px;word-spacing:35px;line-height:2;pointer-events:none}
+.page{display:none;min-height:100vh;padding:28px 18px;align-items:center;justify-content:center}
+.page.active{display:flex}
+.card{width:min(620px,94vw);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);box-shadow:0 15px 50px rgba(0,0,0,.35);backdrop-filter:blur(10px);border-radius:28px;padding:30px;text-align:center}
+.heart{font-size:72px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+h1{font-size:34px;margin:12px 0}
+h2{font-size:27px;margin:10px 0 25px}
+p{font-size:19px;line-height:2}
+input{width:100%;padding:16px;border-radius:16px;border:2px solid rgba(255,255,255,.45);background:rgba(0,0,0,.15);color:#fff;font-size:18px;text-align:center;outline:none}
+input::placeholder{color:#eee}
+button{margin-top:18px;padding:15px 32px;border:0;border-radius:30px;background:#fff;color:#98002d;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.25)}
+button:hover{transform:translateY(-2px)}
+.error{height:25px;color:#ffd0dc;margin-top:10px}
+.photo{width:100%;max-height:430px;object-fit:contain;border-radius:20px;border:3px solid rgba(255,255,255,.25)}
+.caption{font-size:17px;margin-top:10px}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:25px 0}
+.box{background:rgba(255,255,255,.12);padding:15px 5px;border-radius:16px}
+.num{font-size:30px;font-weight:bold;display:block}
+.small{font-size:13px}
+.dots{margin:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ddd;margin:4px;opacity:.5}.dot.on{opacity:1;background:#fff}
+audio{width:100%;margin:20px 0}
+.final{font-size:21px;white-space:pre-line;line-height:2.2}
+.credit{opacity:.55;font-size:12px;margin-top:20px}
+@media(max-width:500px){.card{padding:22px}.counter{gap:6px}.num{font-size:24px}h1{font-size:28px}p{font-size:17px}}
+
+/* ===== Romantic effects v2 ===== */
+body{background:radial-gradient(circle at 20% 10%,#d51b55 0,transparent 28%),radial-gradient(circle at 85% 80%,#ff4777 0,transparent 25%),linear-gradient(145deg,#25000d,#760020 45%,#2d0010);transition:background 1s}
+.page{opacity:0;transform:scale(.94) translateY(18px);filter:blur(5px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+.page.active{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.055));border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 70px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.2)}
+.card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12);filter:blur(35px);top:-90px;left:-50px;pointer-events:none}
+.card:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,80,130,.22);filter:blur(35px);bottom:-80px;right:-40px;pointer-events:none}
+.heart{filter:drop-shadow(0 8px 18px rgba(255,60,120,.45));text-shadow:0 0 20px rgba(255,100,150,.55)}
+button{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;background:linear-gradient(135deg,#fff,#ffdbe6);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+button:after{content:"";position:absolute;top:-60%;left:-30%;width:25%;height:220%;background:rgba(255,255,255,.55);transform:rotate(25deg);transition:left .5s}
+button:hover:after{left:110%}
+button:active{transform:scale(.96)}
+input:focus{box-shadow:0 0 0 4px rgba(255,180,205,.16),0 0 30px rgba(255,70,130,.25)}
+.photo{box-shadow:0 12px 40px rgba(0,0,0,.35);transition:opacity .35s,transform .35s}
+.photo.fade{opacity:0;transform:scale(.97)}
+.box{transition:transform .25s,background .25s;box-shadow:inset 0 1px rgba(255,255,255,.15)}
+.box:hover{transform:translateY(-4px);background:rgba(255,255,255,.18)}
+#floating-hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10}
+.fheart{position:absolute;bottom:-60px;animation:floatHeart linear forwards;filter:drop-shadow(0 3px 8px rgba(255,70,130,.4))}
+@keyframes floatHeart{0%{transform:translate3d(0,0,0) rotate(0deg) scale(.7);opacity:0}10%{opacity:.85}50%{transform:translate3d(var(--drift),-55vh,0) rotate(18deg) scale(1)}100%{transform:translate3d(calc(var(--drift)*-0.5),-115vh,0) rotate(-20deg) scale(.65);opacity:0}}
+.sparkle{position:fixed;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 10px white;pointer-events:none;animation:spark .9s ease-out forwards;z-index:20}
+@keyframes spark{to{transform:scale(0) translate(var(--x),var(--y));opacity:0}}
+#toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%) translateY(30px);background:rgba(35,0,15,.82);border:1px solid rgba(255,255,255,.25);padding:12px 20px;border-radius:30px;opacity:0;transition:.4s;z-index:30;font-size:14px}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+</style>
+</head>
+<body>
+<div id="floating-hearts"></div>
+<div id="toast"></div>
+
+<section id="page1" class="page active">
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1 id="title1"></h1>
+    <p>اكتر اسم انا بحب انك تناديني بيه " الباسورد ي بوبتي "</p>
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="unlock()">💞 Unlock 💞</button>
+    <div id="error" class="error"></div>
+    <div class="credit">Our Love Story ❤️</div>
+  </div>
+</section>
+
+<section id="page2" class="page">
+  <div class="card">
+    <div class="heart">💖</div>
+    <h2 id="introTitle"></h2>
+    <p id="introText"></p>
+    <button onclick="showPage(3)">💞 Start 💞</button>
+  </div>
+</section>
+
+<section id="page3" class="page">
+  <div class="card">
+    <h2>🎵 ذكرياتنا ❤️</h2>
+    <img id="photo" class="photo" src="" alt="صورة">
+    <div id="caption" class="caption"></div>
+    <div class="dots" id="dots"></div>
+    <audio id="music" controls loop></audio>
+    <button onclick="nextPhoto()">الصورة التالية ❤️</button>
+    <button onclick="showPage(4)">كمل ❤️</button>
+  </div>
+</section>
+
+<section id="page4" class="page">
+  <div class="card">
+    <div class="heart">💕</div>
+    <h2>بقالنا سوا</h2>
+    <div class="counter">
+      <div class="box"><span id="days" class="num">0</span><span class="small">يوم</span></div>
+      <div class="box"><span id="hours" class="num">0</span><span class="small">ساعة</span></div>
+      <div class="box"><span id="minutes" class="num">0</span><span class="small">دقيقة</span></div>
+      <div class="box"><span id="seconds" class="num">0</span><span class="small">ثانية</span></div>
+    </div>
+    <p id="sinceText"></p>
+    <button onclick="showPage(5)">آخر حاجة ❤️</button>
+  </div>
+</section>
+
+<section id="page5" class="page">
+  <div class="card">
+    <div class="heart">💗</div>
+    <h2>كل عيد وإنتي معايا ❤️</h2>
+    <p id="finalText" class="final"></p>
+    <div class="credit">❤️ Love Story ❤️</div>
+  </div>
+</section>
+
+<script>
+// =====================================================
+// ✏️ عدّل الحاجات دي فقط — ده الجزء اللي هتكتب فيه بياناتك
+// =====================================================
+const CONFIG = {
+  password: "حمودي",
+
+  title: " الي اجمل وارق واحده عرفتها في حياتي❤️",
+
+  introTitle: "يا أجمل حاجة حصلتلي ❤️",
+  introText: 'happy bairth day ya habibt alby',
+
+  // اكتب تاريخ البداية بالشكل ده: سنة-شهر-يومTساعة:دقيقة:ثانية
+  startDate: "2026-11-04T00:00:00",
+
+  music: "music.mp3",
+
+  // حط صورك داخل مجلد images وغيّر الأسماء هنا
+  photos: [
+    {file:"1.jpg.jpeg", caption:"الصوره دي انا حاططها خلفيه للشات بتاعنا عقبال م نتصور مع بعض يروحي بس الصوره قمر والله 💞✨"},
+    {file:"2.jpg.jpeg", caption:"الصوره دي عجبتني اوي والفستان تحفه عليكي بجد قمر ينورعيني💞✨"},
+    {file:"3.jpg.jpeg", caption:"كانت فتره صعبه عليا قبل م تبقي صعبه عليكي بس في كل الاحوال شكلك قمر 🥹💞✨"},
+    {file:"4.jpg.jpeg", caption:"لما الجمال والحلاوه و الطعامه يتشكلوا في صوره🥹♥️" },
+    {file:"5.jpg.jpeg", caption:"ازاي انا مكنتش بشوف القمر ده في المعهد❤️😍"},
+    {file:"6.jpg.jpeg", caption:"الكتكوته بتاعتي والكتكوته بتاعت محمد بن اختي ♥️😂✨"},
+    {file:"7.jpg.jpeg", caption:"عمو حبيبي وحبيبك ❤️✨"},
+    {file:"8.jpg.jpeg", caption:"كل سنه وانتي طيبه يروحقلبي وعقبال ١٠٠ سنه يحبيبتي ونفضل مع بعض طول العمر يارب يروحي💞✨ احنا اه بدايتنا كانت فيها مشاكل بس في وقت المشاكل بيبان الشخص علي حقيقته انتي بنت جميله و زي القمر عمري م انسا اليوم اللي قابلتك في ف المترو كانت اول مره اشوفك سحرتيني بعيونك بجد والله انا اول مره ابص ل بنت كده انتي بجد خطفتيني نزلت وكلمتك قولتيلي انت مين قولتلك انا احمد😂 ووقفنا واتكلمنا كنت مبسوط اوي بجد ومن هنا كانت البدايه ينورعيني ربنا يديمك ليا يروحي ويخليكي ليا وميحرمنيش منك ابدا وفي النهايه حابب اقولك اني بحبك وبموت فيكي ينورعيني بس احنا صحاب هاا ومش بنغير ع بعض😂❤️ واحلي واجمل من يتم ٢١ سنه ينورعينييي ❤️❤️🩷🩷"}
+  ],
+  finalText: "May you live a long life, my love ❤️"
+};
+// =====================================================
+
+let currentPhoto=0;
+
+function showPage(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("page"+n).classList.add("active");
+  window.scrollTo(0,0);
+}
+function unlock(){
+  const val=document.getElementById("password").value;
+  if(val===CONFIG.password){document.getElementById("error").textContent="";showPage(2)}
+  else document.getElementById("error").textContent="الباسورد غلط 😅❤️";
+}
+document.getElementById("title1").textContent=CONFIG.title;
+document.getElementById("introTitle").textContent=CONFIG.introTitle;
+document.getElementById("introText").textContent=CONFIG.introText;
+document.getElementById("finalText").textContent=CONFIG.finalText;
+document.getElementById("sinceText").textContent="من يوم "+new Date(CONFIG.startDate).toLocaleDateString("ar-EG");
+
+const music=document.getElementById("music");
+music.src = "./music.mp3";
+music.type = "audio/mpeg";
+music.load();
+
+function renderPhoto(){
+  const item=CONFIG.photos[currentPhoto];
+  document.getElementById("photo").src=item.file;
+  document.getElementById("caption").textContent=item.caption;
+  document.getElementById("dots").innerHTML=CONFIG.photos.map((_,i)=>`<span class="dot ${i===currentPhoto?"on":""}"></span>`).join("");
+}
+function nextPhoto(){
+  const img=document.getElementById("photo");
+  img.classList.add("fade");
+  setTimeout(()=>{
+    currentPhoto=(currentPhoto+1)%CONFIG.photos.length;
+    renderPhoto();
+    img.classList.remove("fade");
+    burstHearts();
+  },250);
+}
+renderPhoto();
+
+function updateCounter(){
+  let diff=Date.now()-new Date(CONFIG.startDate).getTime();
+  if(diff<0) diff=0;
+  const sec=Math.floor(diff/1000);
+  const days=Math.floor(sec/86400);
+  const hours=Math.floor((sec%86400)/3600);
+  const minutes=Math.floor((sec%3600)/60);
+  const seconds=sec%60;
+  document.getElementById("days").textContent=days;
+  document.getElementById("hours").textContent=hours;
+  document.getElementById("minutes").textContent=minutes;
+  document.getElementById("seconds").textContent=seconds;
+}
+updateCounter(); setInterval(updateCounter,1000);
+
+// ===== Extra romantic effects =====
+const heartLayer=document.getElementById("floating-hearts");
+const heartChars=["❤","♥","💕","💗","💖","💘","💝","💞","✨"];
+
+function makeHeart(){
+  const h=document.createElement("span");
+  h.className="fheart";
+  h.textContent=heartChars[Math.floor(Math.random()*heartChars.length)];
+  h.style.left=(Math.random()*100)+"vw";
+  h.style.fontSize=(14+Math.random()*28)+"px";
+  h.style.animationDuration=(6+Math.random()*7)+"s";
+  h.style.setProperty("--drift",(-80+Math.random()*160)+"px");
+  heartLayer.appendChild(h);
+  setTimeout(()=>h.remove(),14000);
+}
+setInterval(makeHeart,650);
+for(let i=0;i<10;i++) setTimeout(makeHeart,i*180);
+
+function burstHearts(){
+  for(let i=0;i<12;i++){
+    setTimeout(makeHeart,i*70);
+  }
+}
+
+document.addEventListener("click",e=>{
+  const s=document.createElement("span");
+  s.className="sparkle";
+  s.style.left=e.clientX+"px";
+  s.style.top=e.clientY+"px";
+  s.style.setProperty("--x",(-35+Math.random()*70)+"px");
+  s.style.setProperty("--y",(-35+Math.random()*70)+"px");
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),900);
+});
+
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(window._toast);
+  window._toast=setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+// Keyboard Enter unlock
+document.getElementById("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter") unlock();
+});
+
+</script>
+</body>
+</html>
